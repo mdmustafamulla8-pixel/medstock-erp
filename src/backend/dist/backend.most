@@ -1,0 +1,65 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MedicineId__192109341 = Nat;
+type Medicine__181502685 =
+  {
+    batchNumber : Text;
+    expiryDate : Text;
+    id : MedicineId__192109341;
+    name : Text;
+    quantity : Nat;
+    sku : Text;
+    unitPrice : Float;
+    updatedAt : Timestamp__301639476;
+    uploadedAt : Timestamp__301639476
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RowError__510235517 = {reason : Text; row : Nat};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UploadResult__335608344 =
+  {
+    created : Nat;
+    errors : [RowError__510235517];
+    skipped : Nat;
+    total : Nat;
+    updated : Nat
+  };
+type UploadSession__1030619039 =
+  {
+    medicineIds : [MedicineId__192109341];
+    result : UploadResult__335608344;
+    sessionId : Nat;
+    uploadedAt : Timestamp__301639476
+  };
+actor {
+  stable inventoryState :
+    {
+      counters : {var nextMedicineId : Nat; var nextSessionId : Nat};
+      medicineSessionIndex :
+        Map__605269027<MedicineId__192109341, List__415060402<Nat>>;
+      medicines : Map__605269027<MedicineId__192109341, Medicine__181502685>;
+      sessions : Map__605269027<Nat, UploadSession__1030619039>
+    }
+};

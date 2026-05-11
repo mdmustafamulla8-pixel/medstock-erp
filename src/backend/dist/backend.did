@@ -1,0 +1,82 @@
+type UploadSession = 
+ record {
+   medicineIds: vec MedicineId;
+   result: UploadResult;
+   sessionId: nat;
+   uploadedAt: Timestamp;
+ };
+type UploadRow = 
+ record {
+   medicine: MedicineInput;
+   resolution: ConflictResolution;
+ };
+type UploadResult = 
+ record {
+   created: nat;
+   errors: vec RowError;
+   skipped: nat;
+   total: nat;
+   updated: nat;
+ };
+type Timestamp = int;
+type RowError = 
+ record {
+   reason: text;
+   row: nat;
+ };
+type PagedMedicines = 
+ record {
+   items: vec Medicine;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type MedicineWithHistory = 
+ record {
+   medicine: Medicine;
+   sessions: vec UploadSession;
+ };
+type MedicineInput = 
+ record {
+   batchNumber: text;
+   expiryDate: text;
+   name: text;
+   quantity: nat;
+   sku: text;
+   unitPrice: float64;
+ };
+type MedicineId = nat;
+type Medicine = 
+ record {
+   batchNumber: text;
+   expiryDate: text;
+   id: MedicineId;
+   name: text;
+   quantity: nat;
+   sku: text;
+   unitPrice: float64;
+   updatedAt: Timestamp;
+   uploadedAt: Timestamp;
+ };
+type DuplicateInfo = 
+ record {
+   existing: Medicine;
+   incoming: MedicineInput;
+ };
+type ConflictResolution = 
+ variant {
+   addQuantity;
+   replace;
+   skip;
+ };
+service : {
+  deleteMedicine: (id: MedicineId) -> (bool);
+  deleteMedicines: (ids: vec MedicineId) -> (nat);
+  detectDuplicates: (rows: vec UploadRow) -> (vec DuplicateInfo,
+   vec UploadRow) query;
+  getMedicine: (id: MedicineId) -> (opt MedicineWithHistory) query;
+  listMedicines: () -> (vec Medicine) query;
+  listMedicinesPaged: (offset: nat, limit: nat) -> (PagedMedicines) query;
+  searchMedicines: (searchTerm: text) -> (vec Medicine) query;
+  uploadBatch: (rows: vec UploadRow) -> (UploadResult);
+}

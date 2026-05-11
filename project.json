@@ -1,0 +1,25 @@
+{
+  "overview": "A distributor ERP inventory system for uploading and managing medicine stock via Excel and CSV files. Includes duplicate detection, automatic quantity updates, and a full dashboard for inventory overview.",
+  "features": [
+    "Upload XLSX and CSV files with drag-and-drop",
+    "Parse and validate medicine inventory data",
+    "Detect duplicate medicines and resolve conflicts",
+    "Automatic stock quantity updates",
+    "Upload success and error report",
+    "Inventory dashboard with search and filters",
+    "Medicine detail view with upload history",
+    "Modern responsive UI with light/dark mode"
+  ],
+  "category": "productivity",
+  "tags": [
+    "inventory",
+    "erp",
+    "medicine",
+    "excel",
+    "csv",
+    "upload",
+    "dashboard",
+    "distributor"
+  ],
+  "last_updated": "2026-05-11T20:20:46.298Z"
+}
